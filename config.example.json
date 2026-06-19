@@ -1,0 +1,11 @@
+{
+  "robot_name": "NekoTrip",
+  "owner_name": "Traveler",
+  "emergency_contact": "+33000000000",
+  "home_country": "France",
+  "default_language": "en",
+  "camera_index": 0,
+  "enable_real_camera": false,
+  "enable_voice": false,
+  "enable_gpio": false
+}
