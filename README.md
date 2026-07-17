@@ -4,6 +4,8 @@ NekoTrip is an early software prototype for a small travel companion robot. I st
 
 The public repository focuses on the parts that can run without the robot body: mood changes, a small offline phrasebook, journal input, support messages and a simulated emergency flow. Camera, motors, touch sensors and the physical shell are still planned hardware work.
 
+It will later, also be part of another project called Calista AI.
+
 ## What works in this version
 
 - Flask dashboard
