@@ -1,66 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>NekoTrip Robot</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NekoTrip public prototype</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <main>
-        <section class="card robot-card">
-            <div class="face">{{ face }}</div>
-            <h1>NekoTrip</h1>
-            <p class="mood">Current mood: {{ mood }}</p>
-            <p class="message">{{ message }}</p>
-        </section>
+  <main>
+    <p class="tag">Public software prototype</p>
+    <h1>NekoTrip</h1>
+    <div class="face" aria-label="Robot face">{{ face }}</div>
+    <p>{{ message }}</p>
 
-        <section class="grid">
-            <form method="post" class="card">
-                <h2>Pet the robot</h2>
-                <input type="hidden" name="action" value="pet">
-                <button>Pet gently</button>
-            </form>
+    <section>
+      <h2>Try the behaviour demo</h2>
+      <form method="post" class="row">
+        <button name="action" value="pet">Pet</button>
+        <button name="action" value="shoulder">Shoulder mode</button>
+        <button name="action" value="photo">Take photo</button>
+      </form>
+    </section>
 
-            <form method="post" class="card">
-                <h2>Take a memory photo</h2>
-                <input type="hidden" name="action" value="photo">
-                <button>Take photo</button>
-            </form>
+    <section>
+      <h2>Change mood</h2>
+      <form method="post" class="row">
+        <select name="mood"><option>calm</option><option>happy</option><option>sleepy</option></select>
+        <button name="action" value="mood">Apply</button>
+      </form>
+    </section>
 
-            <form method="post" class="card">
-                <h2>Translate</h2>
-                <input type="hidden" name="action" value="translate">
-                <input name="text" placeholder="hello / i am lost / thank you">
-                <select name="target">
-                    <option value="en">English</option>
-                    <option value="fr">French</option>
-                    <option value="ja">Japanese</option>
-                </select>
-                <button>Translate</button>
-            </form>
-
-            <form method="post" class="card">
-                <h2>Travel journal</h2>
-                <input type="hidden" name="action" value="journal">
-                <textarea name="note" placeholder="Today I visited..."></textarea>
-                <button>Save note</button>
-            </form>
-
-            <form method="post" class="card">
-                <h2>Moral support</h2>
-                <input type="hidden" name="action" value="support">
-                <input name="feeling" placeholder="I feel stressed">
-                <button>Ask for support</button>
-            </form>
-
-            <form method="post" class="card danger">
-                <h2>Emergency helper</h2>
-                <input type="hidden" name="action" value="emergency">
-                <input name="reason" placeholder="What happened?">
-                <label><input type="checkbox" name="confirm" value="yes"> Confirm real danger</label>
-                <button>Prepare alert</button>
-            </form>
-        </section>
-    </main>
+    <section>
+      <h2>Offline phrasebook</h2>
+      <form method="post">
+        <input name="text" placeholder="bonjour">
+        <select name="target"><option value="en">English</option><option value="fr">French</option><option value="ja">Japanese</option></select>
+        <button name="action" value="translate">Translate</button>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

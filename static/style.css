@@ -1,52 +1,8 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f0ea;
-    color: #2f2f2f;
-}
-
-main {
-    width: min(1000px, 92vw);
-    margin: 30px auto;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    margin: 12px;
-    border-radius: 18px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-}
-
-.robot-card {
-    text-align: center;
-}
-
-.face {
-    font-size: 70px;
-    margin-bottom: 10px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-
-input, textarea, select, button {
-    width: 100%;
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
-}
-
-button {
-    background: #333;
-    color: white;
-    cursor: pointer;
-}
-
-.danger {
-    border: 1px solid #e7a0a0;
-}
+:root { font-family: system-ui, sans-serif; line-height: 1.5; color-scheme: light dark; }
+body { margin: 0; }
+main { width: min(720px, calc(100% - 32px)); margin: 48px auto; }
+.tag { font-size: .85rem; opacity: .7; }
+.face { font-size: 4rem; margin: 24px 0; }
+section { border-top: 1px solid currentColor; padding: 20px 0; }
+.row, form { display: flex; gap: 10px; flex-wrap: wrap; }
+button, input, select { font: inherit; padding: 10px 12px; }
