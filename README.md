@@ -1,20 +1,25 @@
 # NekoTrip
 
-NekoTrip is an early software prototype for a small travel companion robot. I started it to explore how a Raspberry Pi, a simple web interface and later some physical sensors could work together in one project.
+NekoTrip is an early software prototype for a connected travel companion. I started it to explore how a Raspberry Pi, a lightweight Flask web interface, and physical sensors could work together in one modular project.
 
-The public repository focuses on the parts that can run without the robot body: mood changes, a small offline phrasebook, journal input, support messages and a simulated emergency flow. Camera, motors, touch sensors and the physical shell are still planned hardware work.
+The public repository focuses on the software layer and simulated companion interactions while physical hardware (motors, touch sensor, camera module, and enclosure) remains a planned step. NekoTrip is also designed to connect into the broader Calista AI ecosystem.
 
-It will later, also be part of another project called Calista AI.
+## Architecture
 
-## What works in this version
+The codebase separates concerns under `robot/`:
 
-- Flask dashboard
-- console demo
-- three mood states and simple text faces
-- small French/English/Japanese offline phrasebook
-- session journal input
-- simulated shoulder, camera and emergency actions
-- basic tests for the behaviour module
+- `robot/mood.py`: mood state machine (`calm`, `happy`, `sleepy`, `alert`) and text faces
+- `robot/phrasebook.py`: offline phrasebook supporting French, English, Serbian, Russian, German, and Japanese
+- `robot/journal.py`: bounded travel journal with safe local JSON persistence and delete controls
+- `robot/hardware.py`: hardware abstraction layer distinguishing implemented, simulated, and planned features
+- `robot/safety.py`: grounded support prompts and two-step emergency confirmation demo
+- `robot/brain.py`: facade coordinating all modules and exposing a read-only status snapshot
+
+## Prototype status
+
+- **Implemented**: modular Python core, Flask dashboard with CSRF/CSP protection, light/dark UI, 6-language offline phrasebook, persistent local travel journal with delete/clear actions, support prompts, and `/api/status` JSON bridge.
+- **Simulated**: capacitive touch counter, shoulder posture servo state, camera capture indicator, and emergency confirmation workflow.
+- **Planned**: Raspberry Pi GPIO/I2C display integration, ESP32 serial/wireless link, physical camera module, and battery telemetry.
 
 ## Run it
 
@@ -27,31 +32,23 @@ python app.py
 
 Open `http://127.0.0.1:5000`.
 
+Console demo (pure Python standard library):
+
+```bash
+python3 main.py
+```
+
 Tests:
 
 ```bash
-pytest
+python3 -m unittest discover -s tests
 ```
 
-## Current limits
-
-This is not yet a finished robot and the repository does not claim otherwise. The camera action is simulated, journal entries are kept only for the current session, and no emergency service is contacted. The hardware version will need a separate power, enclosure and safety review before being used outside a desk prototype.
-
-## Next build steps
-
-1. connect a capacitive touch sensor and a small display;
-2. add a camera module with an explicit capture indicator;
-3. save journal entries locally with a clear delete option;
-4. prototype one servo movement before attempting a full shoulder mechanism;
-5. document the wiring and power measurements with real photos.
-
-## Why the repository is public
-
-This is the public, simplified version of the project. It shows the architecture and the working software demo. More experimental work, personal notes and unfinished hardware research are kept outside this repository until they are safe and documented well enough to publish.
+(`pytest` is also supported if installed.)
 
 ## Safety
 
-NekoTrip is not a medical device, therapist or emergency service. The emergency screen is only a confirmation demo. It does not call, message or locate anyone.
+NekoTrip is not a medical device, therapist, or emergency service. The emergency flow is strictly a confirmation demo and does not call, message, or locate anyone.
 
 ## Author
 
