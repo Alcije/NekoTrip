@@ -53,3 +53,8 @@ NekoTrip is not a medical device, therapist, or emergency service. The emergency
 ## Author
 
 Alice P. — 2026.
+
+## License
+
+All rights reserved — © 2026 Alice P.
+You may run this prototype locally for personal study and evaluation with clear attribution, but redistribution, modification, or commercial/public reuse requires prior written permission. See [LICENSE](LICENSE).
